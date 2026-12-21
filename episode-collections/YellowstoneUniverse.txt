@@ -1,4 +1,4 @@
-# Last updated: 2026-11-01
+# Last updated: 2026-12-21
 # Scope: Yellowstone, 1883, 1923, Marshals, Dutton Ranch, The Madison, Lawmen: Bass Reeves
 # Ordered by actual air date and time per TVmaze
 tvdb_episode:341164_1_1  # Yellowstone S01E01 - Daybreak
@@ -122,5 +122,10 @@ tvdb_episode:463433_2_4  # Marshals S02E04 - Blast Radius
 tvdb_episode:463433_2_5  # Marshals S02E05 - Secret Weapon
 tvdb_episode:463433_2_6  # Marshals S02E06 - Roughstock
 tvdb_episode:463433_2_7  # Marshals S02E07 - Under the Influence
-tvdb_episode:463433_2_8  # Marshals S02E08 - TBA
-tvdb_episode:463433_2_9  # Marshals S02E09 - TBA
+tvdb_episode:463433_2_8  # Marshals S02E08 - Bad Medicine
+tvdb_episode:463433_2_9  # Marshals S02E09 - Off The Rails
+tvdb_episode:463433_2_10  # Marshals S02E10 - Trial By Fire
+tvdb_episode:463433_2_11  # Marshals S02E11 - Sidewinders
+tvdb_episode:463433_2_12  # Marshals S02E12 - Ready or Not
+tvdb_episode:463433_2_13  # Marshals S02E13 - Black Water
+tvdb_episode:463433_2_14  # Marshals S02E14 - Fellow Travelers

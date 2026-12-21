@@ -1,4 +1,4 @@
-# Last updated: 2026-07-19
+# Last updated: 2026-12-21
 # Scope: Bosch, Bosch: Legacy and Ballard
 # Ordered by air date and time per TVmaze
 tvdb_episode:277928_1_1  # Bosch S01E01 - 'Tis the Season
@@ -109,3 +109,11 @@ tvdb_episode:453659_1_7  # Ballard S01E07 - Fork in the Road
 tvdb_episode:453659_1_8  # Ballard S01E08 - Last Call
 tvdb_episode:453659_1_9  # Ballard S01E09 - Collateral
 tvdb_episode:453659_1_10  # Ballard S01E10 - End of the Line
+tvdb_episode:453659_2_1  # Ballard S02E01 - Blue Widow
+tvdb_episode:453659_2_2  # Ballard S02E02 - Monsters
+tvdb_episode:453659_2_3  # Ballard S02E03 - Out of the Ashes
+tvdb_episode:453659_2_4  # Ballard S02E04 - The Longer the Path
+tvdb_episode:453659_2_5  # Ballard S02E05 - Mind Games
+tvdb_episode:453659_2_6  # Ballard S02E06 - Pressure Point
+tvdb_episode:453659_2_7  # Ballard S02E07 - No Man's Land
+tvdb_episode:453659_2_8  # Ballard S02E08 - Riptide

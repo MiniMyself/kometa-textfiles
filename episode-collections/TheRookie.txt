@@ -1,4 +1,4 @@
-# Last updated: 2026-07-15
+# Last updated: 2026-12-21
 # Scope: The Rookie and The Rookie: Feds; excludes specials
 # Ordered by air date and time per TVmaze
 tvdb_episode:350665_1_1  # The Rookie S01E01 - Pilot
@@ -167,3 +167,5 @@ tvdb_episode:350665_8_15  # The Rookie S08E15 - Survive the Streets
 tvdb_episode:350665_8_16  # The Rookie S08E16 - Out of Time
 tvdb_episode:350665_8_17  # The Rookie S08E17 - Dead Ringer
 tvdb_episode:350665_8_18  # The Rookie S08E18 - The Bandit
+tvdb_episode:350665_9_1  # The Rookie S09E01 - Once Upon a Time
+tvdb_episode:350665_9_2  # The Rookie S09E02 - Safe

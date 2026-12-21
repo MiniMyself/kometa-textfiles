@@ -1,4 +1,4 @@
-# Last updated: 2026-09-20
+# Last updated: 2026-12-21
 # Scope: House of the Dragon (2022), A Knight of the Seven Kingdoms (2026) and Game of Thrones (2011); excluded specials
 # Ordered by in-universe chronology
 tvdb_episode:371572_1_1  # HotD S01E01 - The Heirs of the Dragon
@@ -33,6 +33,7 @@ tvdb_episode:433631_1_3  # Knight S01E03 - The Squire
 tvdb_episode:433631_1_4  # Knight S01E04 - Seven
 tvdb_episode:433631_1_5  # Knight S01E05 - In the Name of the Mother
 tvdb_episode:433631_1_6  # Knight S01E06 - The Morrow
+tvdb_episode:433631_2_1  # Knight S02E01 - TBA
 tvdb_episode:121361_1_1  # GoT S01E01 - Winter is Coming
 tvdb_episode:121361_1_2  # GoT S01E02 - The Kingsroad
 tvdb_episode:121361_1_3  # GoT S01E03 - Lord Snow
