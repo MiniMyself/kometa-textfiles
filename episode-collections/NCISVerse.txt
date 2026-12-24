@@ -1,4 +1,4 @@
-# Last updated: 2026-11-14
+# Last updated: 2026-12-24
 # Scope: NCIS, NCIS: Los Angeles, NCIS: New Orleans, NCIS: Hawaiʻi, NCIS: Sydney, NCIS: Origins, NCIS: Tony & Ziva, and NCIS: New York; excludes Recap/clip specials & JAG (the parent/backdoor-pilot show)
 # Ordered by air date and time per TVmaze
 tvdb_episode:72108_1_1  # NCIS S01E01 - Yankee White
@@ -1148,6 +1148,21 @@ tvdb_episode:444350_3_7  # NCIS: Origins S03E07 - Don't Let The Days Go By
 tvdb_episode:72108_24_8  # NCIS S24E08 - The Chair
 tvdb_episode:476836_1_8  # NCIS: New York S01E08 - Statuario
 tvdb_episode:444350_3_8  # NCIS: Origins S03E08 - Luis
-tvdb_episode:476836_1_9  # NCIS: New York S01E09 - TBA
-tvdb_episode:444350_3_9  # NCIS: Origins S03E09 - TBA
-tvdb_episode:444350_3_10  # NCIS: Origins S03E10 - TBA
+tvdb_episode:72108_24_9  # NCIS S24E09 - Life Sentence
+tvdb_episode:476836_1_9  # NCIS: New York S01E09 - Legacy
+tvdb_episode:444350_3_9  # NCIS: Origins S03E09 - Anything for Love
+tvdb_episode:72108_24_10  # NCIS S24E10 - After The Fall
+tvdb_episode:476836_1_10  # NCIS: New York S01E10 - Amethyst
+tvdb_episode:444350_3_10  # NCIS: Origins S03E10 - Disarm
+tvdb_episode:416493_4_1  # NCIS: Sydney S04E01 - Leave No One Behind
+tvdb_episode:72108_24_11  # NCIS S24E11 - Phantom Pain
+tvdb_episode:476836_1_11  # NCIS: New York S01E11 - The Recruit
+tvdb_episode:476836_1_12  # NCIS: New York S01E12 - Wolf Eyes
+tvdb_episode:416493_4_2  # NCIS: Sydney S04E02 - TBA
+tvdb_episode:72108_24_12  # NCIS S24E12 - Bad Medicine
+tvdb_episode:476836_1_13  # NCIS: New York S01E13 - Good Intentions
+tvdb_episode:416493_4_3  # NCIS: Sydney S04E03 - TBA
+tvdb_episode:416493_4_4  # NCIS: Sydney S04E04 - TBA
+tvdb_episode:476836_1_14  # NCIS: New York S01E14 - TBA
+tvdb_episode:416493_4_5  # NCIS: Sydney S04E05 - TBA
+tvdb_episode:416493_4_6  # NCIS: Sydney S04E06 - TBA

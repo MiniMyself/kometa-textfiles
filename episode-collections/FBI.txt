@@ -1,4 +1,4 @@
-# Last updated: 2026-11-14
+# Last updated: 2026-12-24
 # Scope: FBI, FBI: Most Wanted, FBI: International, and CIA; excludes the wider Dick Wolf universe
 # Ordered by air date and time per TVmaze
 tvdb_episode:350071_1_1  # FBI S01E01 - Pilot
@@ -372,7 +372,13 @@ tvdb_episode:350071_9_7  # FBI S09E07 - Posterity
 tvdb_episode:462856_2_7  # CIA S02E07 - Inside Men
 tvdb_episode:350071_9_8  # FBI S09E08 - 22 Minutes
 tvdb_episode:462856_2_8  # CIA S02E08 - Burned Rubber
-tvdb_episode:350071_9_9  # FBI S09E09 - TBA
-tvdb_episode:462856_2_9  # CIA S02E09 - TBA
-tvdb_episode:350071_9_10  # FBI S09E10 - TBA
-tvdb_episode:462856_2_10  # CIA S02E10 - TBA
+tvdb_episode:350071_9_9  # FBI S09E09 - Perdition
+tvdb_episode:462856_2_9  # CIA S02E09 - Past Lives
+tvdb_episode:350071_9_10  # FBI S09E10 - Albatross
+tvdb_episode:462856_2_10  # CIA S02E10 - Mercy
+tvdb_episode:350071_9_11  # FBI S09E11 - Displaced
+tvdb_episode:462856_2_11  # CIA S02E11 - Compromised
+tvdb_episode:350071_9_12  # FBI S09E12 - TBA
+tvdb_episode:462856_2_12  # CIA S02E12 - TBA
+tvdb_episode:350071_9_13  # FBI S09E13 - TBA
+tvdb_episode:462856_2_13  # CIA S02E13 - TBA
