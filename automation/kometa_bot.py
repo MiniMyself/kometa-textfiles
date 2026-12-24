@@ -413,9 +413,11 @@ def check_sources(cfg, state_dir, report, ack=False):
             report.append(f"Couldn't read the community source `{name}` ({exc}).")
             continue
         old = state.get(name)
+        if old is not None and old.get("url", src["url"]) != src["url"]:
+            old = None  # the source moved: start again from the new page
         if old is None or ack:
             if not old or old.get("hash") != fp:
-                state[name] = {"hash": fp, "since": now_utc().date().isoformat()}
+                state[name] = {"hash": fp, "url": src["url"], "since": now_utc().date().isoformat()}
                 changed = True
         elif old.get("hash") != fp:
             lists = ", ".join(f"`{Path(l).name}`" for l in src.get("lists", []))
