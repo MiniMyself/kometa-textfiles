@@ -16,7 +16,7 @@ Kometa `text_file` lists of TV episodes and movies in watch order, plus a GitHub
 - **New episodes for a `manual` list:** place them by hand, using that list's source (below).
 - **Numbering mismatch:** add a `tvmaze_extra` or `tvmaze_ids` entry in `automation/config.yml`, or fix the list.
 - **"Has ended" note:** check that the show really ended. If it did, update the wiki page's Years column and the "still running" sentence. If it didn't (for example, TVmaze moved later seasons to a separate show), add the TVDB id to `still_running` in the config.
-- **Community source changed:** compare the source with the list and fix the order. Then run `gh workflow run list-bot.yml -f ack_sources=true` once the fix is merged, or say that it still needs doing.
+- **Community source changed:** compare the source with the list and fix the order. Then tell the maintainer to run the List bot workflow once with "Acknowledge sources" ticked (Actions → List bot → Run workflow) after the fix is merged. A source whose URL changed in `automation/config.yml` needs no acknowledging: the bot starts fresh for the new URL.
 - **Done:** an item disappears at the next weekly run once its cause is fixed. Tick nothing by hand.
 
 ## Content rules (the maintainer's choices)
@@ -25,7 +25,7 @@ Kometa `text_file` lists of TV episodes and movies in watch order, plus a GitHub
 - **Upcoming episodes:** add every upcoming episode TVmaze lists, not only aired ones. Untitled ones go in as `TBA`.
 - **Air-date lists:** order by exact air time. Two shows on the same night go in time order. Law & Order Toronto goes after the NBC shows on a shared night.
 - **One Chicago:** follows a community Google Sheet, id `1d6nnW_I3qrWUujOXi1Db2717wUKX86J4wRZdGOYPDog`. Read one tab as CSV with `gviz/tq?tqx=out:csv&gid=<gid>`; the latest tab's gid is in `automation/config.yml`. Follow the sheet's row order, not its `#` column: moved rows keep their old number. Episodes newer than the sheet follow the weekly Med, Fire, P.D. air order.
-- **Star Trek Timelines:** follow the order at startrekviewingguide.com (lo-fi print-ready listing, with a changelog). New seasons only go in once the guide places them.
+- **Star Trek Timelines:** follow the order at startrekviewingguide.com/printable-checklist.html (it has a changelog). New seasons only go in once the guide places them.
 - **The Walking Dead:** follows the fandom chronology, Chronological_Episode_Order on walkingdead.fandom.com. Read it through its `api.php?action=parse` URL, because the normal page answers 403.
 - **Commits:** set `# Last updated:` to today in every list you change.
 
