@@ -32,3 +32,7 @@ A GitHub Actions workflow ([`list-bot.yml`](../.github/workflows/list-bot.yml)) 
 Everything lives in [`config.yml`](config.yml): the mode and wiki page for each list, the TVmaze split shows, episodes to ignore, and the watched sources. The bot's memory of the source fingerprints is kept on the `bot-state` branch.
 
 Run it locally with `pip install pyyaml` and then `python automation/kometa_bot.py update`. Use `git diff` to see the result.
+
+## Handing the decisions to Claude
+
+Comment `@claude` on the `needs-decision` issue, for example "@claude handle these". The `Claude` workflow ([`claude.yml`](../.github/workflows/claude.yml)) then works through the items using the rules in [`CLAUDE.md`](../CLAUDE.md). It opens a pull request for list changes, edits the wiki where needed and replies in the issue. This needs the `CLAUDE_CODE_OAUTH_TOKEN` secret, made with `claude setup-token`.
