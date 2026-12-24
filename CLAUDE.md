@@ -16,7 +16,7 @@ Kometa `text_file` lists of TV episodes and movies in watch order, plus a GitHub
 - **New episodes for a `manual` list:** place them by hand, using that list's source (below).
 - **Numbering mismatch:** add a `tvmaze_extra` or `tvmaze_ids` entry in `automation/config.yml`, or fix the list.
 - **"Has ended" note:** check that the show really ended. If it did, update the wiki page's Years column and the "still running" sentence. If it didn't (for example, TVmaze moved later seasons to a separate show), add the TVDB id to `still_running` in the config.
-- **Community source changed:** compare the source with the list and fix the order. Then run `gh workflow run list-bot.yml -f ack_sources=true` once the fix is merged, or say that it still needs doing.
+- **Community source changed:** compare the source with the list and fix the order. Then tell the maintainer to run the List bot workflow once with "Acknowledge sources" ticked (Actions → List bot → Run workflow) after the fix is merged. A source whose URL changed in `automation/config.yml` needs no acknowledging: the bot starts fresh for the new URL.
 - **Done:** an item disappears at the next weekly run once its cause is fixed. Tick nothing by hand.
 
 ## Content rules (the maintainer's choices)
