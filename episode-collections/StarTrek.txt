@@ -1,4 +1,4 @@
-# Last updated: 2026-07-18
+# Last updated: 2026-12-24
 # Scope: TOS, TAS, TNG, DS9, VOY, ENT, Discovery, Short Treks, Picard, Lower Decks, Prodigy, Strange New Worlds and Starfleet Academy; excludes specials and movies
 # Ordered by the r/startrek community air-date watch order (https://www.reddit.com/r/startrek/wiki/airdate/) through 2020-03-26; series after that date appended in air-date order
 tvdb_episode:77526_1_1  # TOS S01E01 - The Man Trap
@@ -971,3 +971,8 @@ tvdb_episode:382389_4_7  # SNW S04E07 - Like Chronitons Through the Hourglass
 tvdb_episode:382389_4_8  # SNW S04E08 - Orders of Magnitude
 tvdb_episode:382389_4_9  # SNW S04E09 - Once La'An a Time
 tvdb_episode:382389_4_10  # SNW S04E10 - Tomorrow's Enterprise
+tvdb_episode:433120_2_1  # SFA S02E01 - The Makthai
+tvdb_episode:433120_2_2  # SFA S02E02 - Ithaka
+tvdb_episode:433120_2_3  # SFA S02E03 - Primum Non Nocere
+tvdb_episode:433120_2_4  # SFA S02E04 - Bright Star
+tvdb_episode:433120_2_5  # SFA S02E05 - Such Great Heights

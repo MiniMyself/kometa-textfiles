@@ -1,4 +1,4 @@
-# Last updated: 2026-11-21
+# Last updated: 2026-12-24
 # Scope: Chicago Fire, Chicago P.D., Chicago Med, and Chicago Justice
 # Based on community list: https://docs.google.com/spreadsheets/d/1d6nnW_I3qrWUujOXi1Db2717wUKX86J4wRZdGOYPDog
 tvdb_episode:258541_1_1  # Chicago Fire S01E01 - Pilot
@@ -813,9 +813,12 @@ tvdb_episode:269641_14_6  # Chicago P.D. S14E06 - The Thin Grey Line
 tvdb_episode:295640_12_7  # Chicago Med S12E07 - Borders and Battle Lines
 tvdb_episode:258541_15_7  # Chicago Fire S15E07 - No Love Lost
 tvdb_episode:269641_14_7  # Chicago P.D. S14E07 - Persons Yet Unknown
-tvdb_episode:295640_12_8  # Chicago Med S12E08 - TBA
-tvdb_episode:258541_15_8  # Chicago Fire S15E08 - TBA
-tvdb_episode:269641_14_8  # Chicago P.D. S14E08 - TBA
-tvdb_episode:295640_12_9  # Chicago Med S12E09 - TBA
-tvdb_episode:258541_15_9  # Chicago Fire S15E09 - TBA
-tvdb_episode:269641_14_9  # Chicago P.D. S14E09 - TBA
+tvdb_episode:295640_12_8  # Chicago Med S12E08 - Last Christmas I Gave You My Heart...
+tvdb_episode:258541_15_8  # Chicago Fire S15E08 - Sanctuary
+tvdb_episode:269641_14_8  # Chicago P.D. S14E08 - Winter Son
+tvdb_episode:295640_12_9  # Chicago Med S12E09 - But the Very Next Day, You Gave It Away
+tvdb_episode:258541_15_9  # Chicago Fire S15E09 - Firehouse 2.0
+tvdb_episode:269641_14_9  # Chicago P.D. S14E09 - The Real Me
+tvdb_episode:258541_15_10  # Chicago Fire S15E10 - Hunted
+tvdb_episode:295640_12_10  # Chicago Med S12E10 - Hunted
+tvdb_episode:269641_14_10  # Chicago P.D. S14E10 - Hunted

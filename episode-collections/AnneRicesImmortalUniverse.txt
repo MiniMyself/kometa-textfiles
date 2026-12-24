@@ -1,4 +1,4 @@
-# Last updated: 2026-10-17
+# Last updated: 2026-12-24
 # Scope: Interview with the Vampire, Mayfair Witches and Talamasca: The Secret Order
 # Ordered by air date and time per TVmaze
 tvdb_episode:405535_1_1  # Interview with the Vampire S01E01 - In Throes of Increasing Wonder
@@ -45,3 +45,11 @@ tvdb_episode:405535_3_4  # Interview with the Vampire S03E04 - The Devil's Road
 tvdb_episode:405535_3_5  # Interview with the Vampire S03E05 - New York
 tvdb_episode:405535_3_6  # Interview with the Vampire S03E06 - Montreal
 tvdb_episode:405535_3_7  # Interview with the Vampire S03E07 - The Failures
+tvdb_episode:413074_3_1  # Mayfair Witches S03E01 - Witch City
+tvdb_episode:413074_3_2  # Mayfair Witches S03E02 - TBA
+tvdb_episode:413074_3_3  # Mayfair Witches S03E03 - TBA
+tvdb_episode:413074_3_4  # Mayfair Witches S03E04 - TBA
+tvdb_episode:413074_3_5  # Mayfair Witches S03E05 - TBA
+tvdb_episode:413074_3_6  # Mayfair Witches S03E06 - TBA
+tvdb_episode:413074_3_7  # Mayfair Witches S03E07 - TBA
+tvdb_episode:413074_3_8  # Mayfair Witches S03E08 - TBA
