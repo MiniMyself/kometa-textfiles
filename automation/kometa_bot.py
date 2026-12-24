@@ -547,6 +547,7 @@ def cmd_update(args):
     # Shows that ended while their wiki page still calls them running.
     if args.wiki_dir:
         wiki = Path(args.wiki_dir)
+        not_ended = {str(x) for x in (cfg.get("still_running") or [])}
         for rel, lcfg in cfg["lists"].items():
             page = (lcfg or {}).get("wiki")
             if not page or not (wiki / page).exists():
@@ -556,7 +557,7 @@ def cmd_update(args):
                 if not m or not line.startswith("|"):
                     continue
                 srs = cache.get(m.group(1))
-                if srs and srs.status == "Ended" and re.search(r"\|\s*\d{4}–\s*\|", line):
+                if srs and srs.status == "Ended" and m.group(1) not in not_ended and re.search(r"\|\s*\d{4}–\s*\|", line):
                     report.append(f"Wiki `{page[:-3]}`: {srs.name} has ended on TVmaze, but the page still shows it as "
                                   f"running. Update its Years column and the \"still running\" sentence.")
     check_sources(cfg, args.state_dir, report)
