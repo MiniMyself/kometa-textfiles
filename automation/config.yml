@@ -1,0 +1,88 @@
+# Settings for the list bot (automation/kometa_bot.py, run by .github/workflows/list-bot.yml).
+#
+# Until approve_until the bot opens a pull request for every update. After that
+# date it commits routine updates straight to main. Set it to a far-off date
+# to keep approving pull requests, or to a past date to go direct right away.
+approve_until: 2027-01-31
+
+# How the bot may change each list:
+#   airdate - the list is in broadcast order. New episodes, and episodes that
+#             have not aired yet, are placed by their exact TVmaze air time.
+#   append  - new episodes of a show go right after that show's last episode
+#             (timeline lists where each show forms a block or keeps its place).
+#   manual  - the bot never adds or moves episodes. It reports new episodes in
+#             the "Needs a decision" issue instead. TBA titles are still filled.
+# wiki is the wiki page whose episode counts the bot keeps in step with the list.
+lists:
+  episode-collections/911.txt: {mode: airdate, wiki: 9‐1‐1.md}
+  episode-collections/AnneRicesImmortalUniverse.txt: {mode: airdate, wiki: Anne-Rice's-Immortal-Universe.md}
+  episode-collections/Archieverse.txt: {mode: manual, wiki: Archieverse.md}
+  episode-collections/Arrowverse.txt: {mode: manual, wiki: Arrowverse.md}
+  episode-collections/Bosch.txt: {mode: airdate, wiki: Bosch.md}
+  episode-collections/Buffyverse.txt: {mode: airdate, wiki: Buffyverse.md}
+  episode-collections/CSIVerse.txt: {mode: airdate, wiki: CSIVerse.md}
+  episode-collections/CriminalMinds.txt: {mode: airdate, wiki: Criminal-Minds.md}
+  episode-collections/Duttonverse.txt: {mode: airdate, wiki: Duttonverse.md}
+  episode-collections/DuttonverseTimeline.txt: {mode: append, wiki: Duttonverse-Timeline.md}
+  episode-collections/FBI.txt: {mode: airdate, wiki: FBI.md}
+  episode-collections/GameOfThronesUniverse.txt: {mode: airdate, wiki: Game-of-Thrones-Universe.md}
+  episode-collections/GameOfThronesUniverseTimeline.txt: {mode: append, wiki: Game-of-Thrones-Universe-Timeline.md}
+  # Community list, but only Grey's Anatomy itself is still running, so new episodes simply follow it.
+  episode-collections/GreysAnatomyUniverse.txt: {mode: airdate, wiki: Grey's-Anatomy-Universe.md}
+  episode-collections/LawOrderFranchise.txt:
+    mode: airdate
+    wiki: Law-&-Order-Franchise.md
+    # Law & Order Toronto goes after the NBC shows on a night they share.
+    same_day_last: [435958]
+  episode-collections/Lenkov-verse.txt: {mode: airdate, wiki: Lenkov‐verse.md}
+  episode-collections/NCISVerse.txt: {mode: airdate, wiki: NCISVerse.md}
+  episode-collections/NuWhoniverse.txt: {mode: airdate, wiki: NuWhoniverse.md}
+  # Community sheet. New episodes follow the weekly Med, Fire, P.D. air order;
+  # changes to the sheet itself are reported (see sources below).
+  episode-collections/OneChicago.txt: {mode: airdate, wiki: One-Chicago.md}
+  episode-collections/Power.txt: {mode: airdate, wiki: Power.md}
+  episode-collections/PrettyLittleLiars.txt: {mode: airdate, wiki: Pretty-Little-Liars.md}
+  # Air-date order after 2020-03-26, so new episodes are placed by air time.
+  episode-collections/StarTrek.txt: {mode: airdate}
+  episode-collections/StarTrekTimeline.txt: {mode: manual}
+  episode-collections/Stargate.txt: {mode: manual, wiki: Stargate.md}
+  episode-collections/StargateTimeline.txt: {mode: manual, wiki: Stargate-Timeline.md}
+  episode-collections/TheBoysUniverse.txt: {mode: airdate, wiki: The-Boys-Universe.md}
+  episode-collections/TheDefendersSaga.txt: {mode: append, wiki: The-Defenders-Saga.md}
+  episode-collections/TheRookie.txt: {mode: airdate, wiki: The-Rookie.md}
+  episode-collections/TheVampireDiariesUniverse.txt: {mode: airdate, wiki: The-Vampire-Diaries-Universe.md}
+  episode-collections/TheWalkingDeadUniverse.txt: {mode: manual, wiki: The-Walking-Dead-Universe.md}
+  episode-collections/TheXFilesUniverse.txt: {mode: airdate, wiki: The-X‐Files-Universe.md}
+  episode-collections/Whoniverse.txt: {mode: airdate, wiki: Whoniverse.md}
+  episode-collections/YellowstoneUniverse.txt: {mode: airdate, wiki: Yellowstone-Universe.md}
+  episode-collections/YellowstoneUniverseTimeline.txt: {mode: append, wiki: Yellowstone-Universe-Timeline.md}
+  mixed-playlists/AlienTimeline.txt: {mode: manual, wiki: Alien-Timeline.md}
+  mixed-playlists/StarTrek.txt: {mode: airdate, wiki: Star-Trek.md}
+  mixed-playlists/StarTrekTimeline.txt: {mode: manual, wiki: Star-Trek-Timeline.md}
+
+# Where TVmaze splits one TVDB series into several shows. season_offset maps
+# TVmaze seasons onto TVDB ones (TVmaze S1 + 2 = TVDB S3). Keep in step with
+# EXTRA_TVMAZE in the tracker page.
+tvmaze_extra:
+  405535:  # Interview with the Vampire S3 is "The Vampire Lestat" on TVmaze
+    - {tvmaze: 92196, season_offset: 2}
+
+# Force a TVmaze show id when the lookup by TVDB id picks the wrong show.
+tvmaze_ids: {}
+
+# Episodes the bot must never add, as "TVDBID_SEASON_EPISODE".
+# Put "*" as the list key to ignore an episode in every list.
+ignore: {}
+
+# Community sources whose changes need a person (or Claude) to look at the order.
+# The bot remembers a fingerprint of each one and reports when it changes.
+sources:
+  one-chicago-sheet:
+    url: https://docs.google.com/spreadsheets/d/1d6nnW_I3qrWUujOXi1Db2717wUKX86J4wRZdGOYPDog/gviz/tq?tqx=out:csv&gid=898157465
+    lists: [episode-collections/OneChicago.txt]
+  star-trek-viewing-guide:
+    url: https://startrekviewingguide.com/lo-fi-print-ready-listing.html
+    lists: [episode-collections/StarTrekTimeline.txt, mixed-playlists/StarTrekTimeline.txt]
+  walking-dead-chronology:
+    url: https://walkingdead.fandom.com/api.php?action=parse&page=Chronological_Episode_Order&prop=wikitext&format=json
+    lists: [episode-collections/TheWalkingDeadUniverse.txt]

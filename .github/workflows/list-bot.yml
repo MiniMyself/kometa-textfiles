@@ -1,0 +1,223 @@
+name: List bot
+
+# Weekly: checks every list against TVmaze, adds new and upcoming episodes,
+# fills in TBA titles, and keeps the wiki episode counts in step.
+# See automation/README.md.
+
+on:
+  schedule:
+    # Mondays 19:00 Amsterdam time. Two UTC slots cover winter and summer time;
+    # the gate step below lets only the one that is 19:00 in Amsterdam through.
+    - cron: "7 17 * * 1"
+    - cron: "7 18 * * 1"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: show what would change, push nothing"
+        type: boolean
+        default: false
+      ack_sources:
+        description: "Acknowledge sources: I checked the community sources, stop reporting their changes"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - "episode-collections/**"
+      - "mixed-playlists/**"
+      - "automation/**"
+      - ".github/workflows/list-bot.yml"
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: list-bot
+  cancel-in-progress: false
+
+env:
+  BOT_BRANCH: bot/list-updates
+  STATE_BRANCH: bot-state
+  ISSUE_LABEL: needs-decision
+  DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+
+jobs:
+  lists:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      mode: ${{ steps.run.outputs.mode }}
+    steps:
+      - name: Gate on Amsterdam time
+        id: gate
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            # +0100 in winter wants the 18:07 UTC slot, +0200 in summer the 17:07 one.
+            want="7 18 * * 1"; [ "$(TZ=Europe/Amsterdam date +%z)" = "+0200" ] && want="7 17 * * 1"
+            if [ "${{ github.event.schedule }}" != "$want" ]; then
+              echo "skip=1" >> "$GITHUB_OUTPUT"
+              echo "This slot isn't 19:00 in Amsterdam right now, skipping."
+            fi
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.skip != '1'
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up
+        if: steps.gate.outputs.skip != '1'
+        run: |
+          pip install --quiet pyyaml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Bot memory (community source fingerprints) lives on its own branch.
+          if git fetch --quiet origin "$STATE_BRANCH"; then
+            git worktree add --quiet state "origin/$STATE_BRANCH"
+          else
+            git worktree add --quiet --detach state
+            git -C state checkout --quiet --orphan "$STATE_BRANCH"
+            git -C state rm -rf --quiet . || true
+          fi
+          git clone --quiet --depth 1 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.wiki.git" wiki
+
+      - name: Update lists
+        id: run
+        if: steps.gate.outputs.skip != '1'
+        run: |
+          if [ "${{ inputs.ack_sources }}" = "true" ]; then
+            python automation/kometa_bot.py ack --state-dir state
+          fi
+          python automation/kometa_bot.py update --wiki-dir wiki --state-dir state \
+            --summary "$RUNNER_TEMP/summary.md" --report "$RUNNER_TEMP/report.md"
+          echo "mode=$(python automation/kometa_bot.py mode)" >> "$GITHUB_OUTPUT"
+          {
+            echo "## Changes"; cat "$RUNNER_TEMP/summary.md"; echo
+            echo "## Needs a decision"; cat "$RUNNER_TEMP/report.md"; echo
+            echo '```diff'; git diff -U1 -- episode-collections mixed-playlists | head -400; echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Save bot memory
+        if: steps.gate.outputs.skip != '1' && env.DRY_RUN != '1'
+        run: |
+          cd state
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit --quiet -m "Update community source fingerprints"
+            git push --quiet origin "HEAD:$STATE_BRANCH"
+          fi
+
+      - name: Publish list changes
+        if: steps.gate.outputs.skip != '1' && env.DRY_RUN != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ steps.run.outputs.mode }}
+        run: |
+          open_pr=$(gh pr list --head "$BOT_BRANCH" --state open --json number --jq '.[0].number // empty')
+          if git diff --quiet -- episode-collections mixed-playlists; then
+            echo "No list changes."
+            if [ -n "$open_pr" ]; then
+              gh pr close "$open_pr" --delete-branch --comment "Main is already up to date, so this update isn't needed any more."
+            fi
+            exit 0
+          fi
+          title="Weekly list update ($(date -u +%Y-%m-%d))"
+          git add episode-collections mixed-playlists
+          git commit --quiet -F - <<EOF
+          $title
+
+          $(cat "$RUNNER_TEMP/summary.md")
+
+          Show data from TVmaze (CC BY-SA).
+          EOF
+          if [ "$MODE" = "direct" ]; then
+            git push --quiet origin HEAD:main
+            [ -n "$open_pr" ] && gh pr close "$open_pr" --delete-branch --comment "Updates now go straight to main."
+            exit 0
+          fi
+          # Approval period: one rolling pull request, rebuilt from main each run.
+          git push --quiet --force origin "HEAD:refs/heads/$BOT_BRANCH"
+          {
+            echo "Weekly check against [TVmaze](https://www.tvmaze.com). New and announced episodes were added (untitled ones as TBA) and TBA titles filled in."
+            echo
+            cat "$RUNNER_TEMP/summary.md"
+            echo
+            echo "The wiki episode counts update by themselves once this is merged."
+            if [ -s "$RUNNER_TEMP/report.md" ]; then
+              echo
+              echo "Some things need a decision, see the open \`$ISSUE_LABEL\` issue."
+            fi
+            echo
+            echo "Until $(grep -oP '^approve_until:\s*\K\S+' automation/config.yml) updates wait for your approval here. After that they go straight to main (change \`approve_until\` in \`automation/config.yml\`)."
+          } > "$RUNNER_TEMP/pr.md"
+          if [ -n "$open_pr" ]; then
+            gh pr edit "$open_pr" --title "$title" --body-file "$RUNNER_TEMP/pr.md"
+          else
+            gh pr create --base main --head "$BOT_BRANCH" --title "$title" --body-file "$RUNNER_TEMP/pr.md" \
+              --assignee "${{ github.repository_owner }}"
+          fi
+
+      - name: Update the needs-a-decision issue
+        if: steps.gate.outputs.skip != '1' && env.DRY_RUN != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create "$ISSUE_LABEL" --color D93F0B --description "The list bot needs a person to decide" 2>/dev/null || true
+          num=$(gh issue list --label "$ISSUE_LABEL" --state open --json number --jq '.[0].number // empty')
+          report="$RUNNER_TEMP/report.md"
+          if [ ! -s "$report" ]; then
+            [ -n "$num" ] && gh issue close "$num" --comment "Nothing needs a decision any more."
+            exit 0
+          fi
+          { echo "The list bot found things it shouldn't decide on its own. Each line stays here until the next weekly run no longer finds it."; echo; cat "$report"; } > "$RUNNER_TEMP/issue.md"
+          if [ -z "$num" ]; then
+            gh issue create --title "List bot: needs a decision" --label "$ISSUE_LABEL" \
+              --assignee "${{ github.repository_owner }}" --body-file "$RUNNER_TEMP/issue.md"
+            exit 0
+          fi
+          gh issue view "$num" --json body --jq .body > "$RUNNER_TEMP/old.md"
+          # Comment only on new lines, so you get a notification for those and not for repeats.
+          grep -vxF -f <(sed 's/^- \[[ x]\] /- [ ] /' "$RUNNER_TEMP/old.md") "$report" > "$RUNNER_TEMP/new.md" || true
+          gh issue edit "$num" --body-file "$RUNNER_TEMP/issue.md"
+          if [ -s "$RUNNER_TEMP/new.md" ]; then
+            { echo "New this week:"; echo; cat "$RUNNER_TEMP/new.md"; } | gh issue comment "$num" --body-file -
+          fi
+
+  wiki:
+    # Runs after the weekly update and whenever lists change on main (e.g. a merged PR),
+    # so the wiki always matches main and never runs ahead of an unmerged PR.
+    needs: lists
+    if: always() && needs.lists.result != 'failure' && needs.lists.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Latest main, which includes a commit the lists job may just have pushed.
+          ref: main
+      - name: Sync wiki episode counts
+        env:
+          # The built-in token can push to this repo's wiki. If it ever can't, add a
+          # fine-grained token with Contents: write as the WIKI_TOKEN secret.
+          WIKI_TOKEN: ${{ secrets.WIKI_TOKEN || github.token }}
+        run: |
+          pip install --quiet pyyaml
+          git clone --quiet "https://x-access-token:${WIKI_TOKEN}@github.com/${{ github.repository }}.wiki.git" wiki
+          python automation/kometa_bot.py wiki --wiki-dir wiki
+          cd wiki
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet; then echo "Wiki already matches the lists."; exit 0; fi
+          git diff --stat
+          git add -A
+          git commit --quiet -m "Update episode counts to match the lists"
+          if [ "$DRY_RUN" = "1" ]; then git show --stat HEAD; exit 0; fi
+          for i in 1 2 3; do
+            git push --quiet origin HEAD && exit 0
+            git pull --quiet --rebase origin HEAD
+          done
+          exit 1
