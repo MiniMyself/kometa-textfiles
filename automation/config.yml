@@ -73,7 +73,7 @@ tvmaze_ids: {}
 # TVDB ids that TVmaze calls ended but that are still running (for example
 # because TVmaze moved the newer seasons to a separate show). The bot then stops
 # reporting their wiki page as out of date.
-still_running: []
+still_running: [405535]  # Interview with the Vampire: S3 is "The Vampire Lestat" on TVmaze
 
 # Episodes the bot must never add, as "TVDBID_SEASON_EPISODE".
 # Put "*" as the list key to ignore an episode in every list.
@@ -86,7 +86,7 @@ sources:
     url: https://docs.google.com/spreadsheets/d/1d6nnW_I3qrWUujOXi1Db2717wUKX86J4wRZdGOYPDog/gviz/tq?tqx=out:csv&gid=898157465
     lists: [episode-collections/OneChicago.txt]
   star-trek-viewing-guide:
-    url: https://startrekviewingguide.com/lo-fi-print-ready-listing.html
+    url: https://startrekviewingguide.com/printable-checklist.html
     lists: [episode-collections/StarTrekTimeline.txt, mixed-playlists/StarTrekTimeline.txt]
   walking-dead-chronology:
     url: https://walkingdead.fandom.com/api.php?action=parse&page=Chronological_Episode_Order&prop=wikitext&format=json

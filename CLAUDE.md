@@ -25,7 +25,7 @@ Kometa `text_file` lists of TV episodes and movies in watch order, plus a GitHub
 - **Upcoming episodes:** add every upcoming episode TVmaze lists, not only aired ones. Untitled ones go in as `TBA`.
 - **Air-date lists:** order by exact air time. Two shows on the same night go in time order. Law & Order Toronto goes after the NBC shows on a shared night.
 - **One Chicago:** follows a community Google Sheet, id `1d6nnW_I3qrWUujOXi1Db2717wUKX86J4wRZdGOYPDog`. Read one tab as CSV with `gviz/tq?tqx=out:csv&gid=<gid>`; the latest tab's gid is in `automation/config.yml`. Follow the sheet's row order, not its `#` column: moved rows keep their old number. Episodes newer than the sheet follow the weekly Med, Fire, P.D. air order.
-- **Star Trek Timelines:** follow the order at startrekviewingguide.com (lo-fi print-ready listing, with a changelog). New seasons only go in once the guide places them.
+- **Star Trek Timelines:** follow the order at startrekviewingguide.com (printable checklist, with a changelog). New seasons only go in once the guide places them.
 - **The Walking Dead:** follows the fandom chronology, Chronological_Episode_Order on walkingdead.fandom.com. Read it through its `api.php?action=parse` URL, because the normal page answers 403.
 - **Commits:** set `# Last updated:` to today in every list you change.
 
