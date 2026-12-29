@@ -1,0 +1,17 @@
+{
+  "one-chicago-sheet": {
+    "hash": "597cf6a90462d8ac7320beaea7a28dc43213d67c48c64d312e73491031bb5b21",
+    "since": "2026-12-29",
+    "url": "https://docs.google.com/spreadsheets/d/1d6nnW_I3qrWUujOXi1Db2717wUKX86J4wRZdGOYPDog/gviz/tq?tqx=out:csv&gid=898157465"
+  },
+  "star-trek-viewing-guide": {
+    "hash": "c13cc8dfac7dfef2751c160125c16562a128b87c2a298029b7860718da9ba5e2",
+    "since": "2026-12-29",
+    "url": "https://startrekviewingguide.com/printable-checklist.html"
+  },
+  "walking-dead-chronology": {
+    "hash": "b89c0807e166b2615d875fbc3bb18e6277eb9f50539cb3da29003f9a20fdc61c",
+    "since": "2026-12-29",
+    "url": "https://walkingdead.fandom.com/api.php?action=parse&page=Chronological_Episode_Order&prop=wikitext&format=json"
+  }
+}
